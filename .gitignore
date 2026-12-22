@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+*.exe
+/skillvoryn
+.env*
+.DS_Store
+/web/vendor/model.tar.gz

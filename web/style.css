@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f5f1;
+  color: #172f2b;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dce3dc;
+}
+header > div,
+main {
+  max-width: 1210px;
+  margin: auto;
+  padding: 0 28px;
+}
+header > div,
+.row,
+.actions,
+h2,
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header > div {
+  min-height: 74px;
+  flex-wrap: wrap;
+  padding-block: 12px;
+}
+header strong {
+  font-size: 19px;
+  letter-spacing: -0.7px;
+}
+b {
+  color: #166450;
+}
+header strong,
+.item button:first-child {
+  margin-right: auto;
+}
+.pill,
+h2 span {
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 5px 11px;
+  background: #e1f7e9;
+  color: #12664f;
+  font-weight: 600;
+}
+.row,
+h2 {
+  justify-content: space-between;
+}
+.row {
+  margin: 35px 0 23px;
+}
+h1,
+h2 {
+  line-height: 1.18;
+  margin: 0;
+  letter-spacing: -1.5px;
+}
+h1 {
+  font-size: 38px;
+  margin-top: 6px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.55px;
+  margin-bottom: 22px;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  color: #347663;
+  font-weight: 750;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 22px;
+  align-items: start;
+}
+section,
+dialog {
+  background: white;
+  border: 1px solid #dce4de;
+  border-radius: 19px;
+  box-shadow: 0 4px 14px #182d2505;
+  padding: 25px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #d4ded8;
+  background: white;
+  border-radius: 9px;
+  padding: 10px 13px;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+button:hover,
+#drop:hover {
+  background: #e2f4e8;
+  border-color: #8dc0ab;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.primary,
+#voice.on {
+  background: #116550;
+  color: white;
+  border-color: #116550;
+}
+.primary:hover {
+  background: #103d35;
+}
+#drop {
+  width: 100%;
+  border: 1.5px dashed #98b5aa;
+  background: #f6fbf7;
+  padding: 27px 10px;
+  font-size: 15px;
+}
+#drop strong {
+  display: block;
+  margin: auto auto 11px;
+  background: #d9efe2;
+  color: #19674e;
+  font-size: 24px;
+  width: 42px;
+  line-height: 42px;
+  border-radius: 12px;
+}
+em,
+footer,
+p,
+#summary,
+#status {
+  font-style: normal;
+  font-size: 13px;
+  color: #566f67;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+em {
+  display: block;
+  margin-top: 6px;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 15px;
+  gap: 8px;
+}
+label {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 650;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+}
+textarea {
+  resize: vertical;
+  display: block;
+}
+#editor,
+pre {
+  background: #f6f8f6;
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#status {
+  border-left: 3px solid #7eae99;
+  padding-left: 11px;
+  margin: 20px 0 10px;
+  white-space: pre-line;
+  max-height: 140px;
+  overflow: auto;
+}
+#list {
+  max-height: 390px;
+  overflow: auto;
+}
+.item {
+  border-bottom: 1px solid #e5ece5;
+  padding: 10px 0;
+}
+.item button {
+  border: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 6px;
+}
+.flag {
+  color: #985108;
+}
+#summary {
+  margin: 13px 0;
+}
+footer {
+  padding: 22px 0 36px;
+  text-align: center;
+}
+dialog {
+  width: min(560px, 95%);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #09252266;
+}
+.close {
+  float: right;
+}
+#panel button {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .pill {
+    display: none;
+  }
+  main,
+  header > div {
+    padding-inline: 14px;
+  }
+  section {
+    padding: 17px;
+  }
+  .row {
+    margin: 22px 0;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  header strong {
+    font-size: 16px;
+  }
+  button {
+    padding: 9px;
+  }
+  header > div {
+    gap: 6px;
+  }
+}

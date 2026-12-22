@@ -1,0 +1,4 @@
+web/vendor/** -text linguist-vendored
+*.png binary
+*.gz binary
+models/** binary linguist-vendored

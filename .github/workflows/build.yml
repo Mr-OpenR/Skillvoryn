@@ -1,0 +1,46 @@
+name: Build preview
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python3 prepare_model.py
+      - run: sha256sum -c VENDOR-SHA256.txt
+      - run: go test ./...
+      - run: node --test tests/*.test.cjs
+      - run: python3 release.py
+      - run: cd dist && sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skillvoryn-preview
+          path: dist/
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish Skillvoryn 0.1.0 preview' && github.repository == 'Mr-OpenR/Skillvoryn'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: skillvoryn-preview
+          path: dist/
+      - run: cd dist && sha256sum -c SHA256SUMS.txt
+      - name: Publish the verified preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 --target "$GITHUB_SHA" --prerelease --title "Skillvoryn 0.1.0 · Offline skill studio" --notes-file CHANGELOG.md dist/*.zip dist/SHA256SUMS.txt

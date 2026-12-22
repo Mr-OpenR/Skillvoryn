@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skillvoryn • Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script defer src="vendor/index.js"></script>
+    <script defer src="vendor/tesseract.min.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="read.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img src="mark.svg" width="36" alt="" /><strong
+          ><b>Skillvoryn</b></strong
+        ><span class="pill">● &nbsp; Local workspace</span>
+        <button id="voice">♩ &nbsp; Voice commands</button
+        ><button id="settings">Settings</button>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <small>SKILL STUDIO &nbsp; / &nbsp; 01</small>
+          <h1>Build a skill</h1>
+        </div>
+        <button id="demo">Load example</button>
+      </div>
+      <div class="grid">
+        <section>
+          <h2>Source library <span id="count">0</span></h2>
+          <button id="drop">
+            <strong>＋</strong> Drop files here or browse<em
+              >PDF, Office, images, text, code or repository ZIP</em
+            ></button
+          ><input type="file" id="files" multiple hidden />
+          <div class="actions">
+            <button id="paste">Paste text</button
+            ><button id="git">GitHub file</button
+            ><button id="folder">Folder</button
+            ><input
+              id="directory"
+              type="file"
+              webkitdirectory
+              multiple
+              hidden
+            />
+          </div>
+          <div id="status" role="status">
+            Files stay in this session. Export before closing.
+          </div>
+          <input
+            id="filter"
+            placeholder="Search titles and full text"
+            aria-label="Search sources"
+          />
+          <div id="list"></div>
+          <div id="summary"></div>
+          <button id="clear">Clear sources</button>
+        </section>
+        <section>
+          <h2>Skill editor <span id="size">Draft</span></h2>
+          <label
+            >Workflow<select id="mode">
+              <option value="control">Document control</option>
+              <option value="general">General reference</option>
+              <option value="code">Code and API guide</option>
+              <option value="training">Training and tutorials</option>
+            </select></label
+          ><label
+            >Skill name<input id="name" maxlength="60" value="document-review"
+          /></label>
+          <label
+            >When should the assistant use this skill?<textarea
+              id="goal"
+              rows="2"
+              maxlength="600"
+            >
+Review construction submittals for missing references, conflicting revisions and pending actions.</textarea>
+          </label>
+          <div class="actions">
+            <button id="build" class="primary">Generate skill</button
+            ><button id="ai">AI draft</button
+            ><button id="speak">Read aloud</button>
+          </div>
+          <label
+            >SKILL.md<textarea
+              id="editor"
+              spellcheck="false"
+              rows="13"
+              placeholder="Add a source and generate a draft. You can edit the instructions here before exporting."
+            ></textarea>
+          </label>
+          <div class="actions">
+            <button id="export" class="primary">↓ &nbsp; Skill ZIP</button
+            ><button id="md">Markdown</button><button id="jsonl">JSONL</button
+            ><button id="copy">Copy</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Skillvoryn &nbsp; • &nbsp; 0.1.0 &nbsp; / &nbsp; Preview &nbsp; ·
+        &nbsp; Check permissions, secrets and OCR before sharing.
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form method="dialog"><button class="close">Close</button></form>
+      <h2 id="title"></h2>
+      <div id="panel"></div>
+    </dialog>
+    <dialog id="prefs">
+      <form method="dialog"><button class="close">Done</button></form>
+      <h2>Workspace settings</h2>
+      <label
+        >OCR language<select id="language">
+          <option value="eng">English</option>
+          <option value="ara">Arabic</option>
+          <option value="urd">Urdu</option>
+          <option value="eng+ara">English + Arabic</option>
+          <option value="eng+urd">English + Urdu</option>
+        </select></label
+      >
+      <label><input type="checkbox" id="force" /> OCR every PDF page</label>
+      <label>Read aloud<select id="voices"></select></label>
+      <p id="provider"></p>
+      <label>Chat model ID<input id="model" value="local-model" /></label
+      ><label
+        >Speech model ID<input
+          id="tts"
+          placeholder="Optional model served at /audio/speech" /></label
+      ><label>Provider voice<input id="speaker" value="alloy" /></label>
+      <p>
+        Desktop only · Set SKILLVORYN_API before starting to connect a compatible
+        service. Each provider request asks for confirmation.
+      </p>
+      <p>
+        English voice commands · “generate skill”, “read aloud”, “stop reading”,
+        “settings”, “search”, “stop listening”. Microphone stops automatically
+        after one minute.
+      </p>
+    </dialog>
+  </body>
+</html>
